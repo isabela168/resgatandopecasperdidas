@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jogo — Laboratório (completo)</title>
+<style>
+
+</style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Jogo do Laboratório">
+
+    <!-- SLIDE 1 - Bem-vindo -->
+    <section id="slide1" class="slide active">
+      <h1>Bem-vindo!</h1>
+      <p class="lead">Prepare-se para uma aventura dentro de um laboratório misterioso.</p>
+      <div class="row">
+        <button onclick="showSlide(2)">História</button>
+        <button onclick="showSlide(3)">Iniciar</button>
+      </div>
+      <footer class="note">Use o menu para navegar — este protótipo usa slides para representar salas.</footer>
+    </section>
+
+    <!-- SLIDE 2 - História -->
+    <section id="slide2" class="slide" aria-hidden="true">
+      <h1>História</h1>
+      <p class="lead">O jogador deve controlar o personagem dentro do laboratório, percorrer todo o cenário e coletar todas as peças necessárias para montar o computador.</p>
+      <div class="row"><button onclick="showSlide(1)" class="ghost">Voltar</button></div>
+    </section>
+
+    <!-- SLIDE 3 - Instruções (SVGs inline confiáveis) -->
+    <section id="slide3" class="slide" aria-hidden="true">
+      <h1>Instruções</h1>
+      <p class="lead">Seu personagem precisa encontrar as peças que faltam para montar um computador. Use as setas para escolher onde ir!</p>
+
+      <div class="img-pair" style="gap:22px; margin-top:12px;">
+        <!-- Personagem (SVG estilizado) -->
+        <div class="centered" style="max-width:120px">
+          <svg width="92" height="92" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="18" r="10" fill="#00bcd4"/>
+            <rect x="12" y="32" width="40" height="22" rx="6" fill="#16323f"/>
+            <rect x="20" y="36" width="8" height="12" rx="2" fill="#00bcd4"/>
+            <rect x="36" y="36" width="8" height="12" rx="2" fill="#00bcd4"/>
+          </svg>
+          <div style="color:var(--muted);font-size:.95rem;margin-top:6px">Personagem</div>
+        </div>
+
+        <!-- HD (SVG simplificado) -->
+        <div class="centered" style="max-width:120px">
+          <svg width="92" height="92" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="14" width="48" height="36" rx="4" fill="#1b2430"/>
+            <rect x="12" y="18" width="40" height="28" rx="3" fill="#26313b"/>
+            <circle cx="22" cy="32" r="4" fill="#00bcd4"/>
+            <rect x="30" y="28" width="18" height="8" rx="2" fill="#385566"/>
+          </svg>
+          <div style="color:var(--muted);font-size:.95rem;margin-top:6px">HD</div>
+        </div>
+
+        <!-- Placa-mãe (SVG simplificado) -->
+        <div class="centered" style="max-width:120px">
+          <svg width="92" height="92" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="12" width="48" height="40" rx="3" fill="#16323f"/>
+            <rect x="14" y="18" width="12" height="8" rx="1" fill="#00bcd4"/>
+            <rect x="30" y="18" width="18" height="6" rx="1" fill="#00bcd4"/>
+            <circle cx="44" cy="38" r="3" fill="#00bcd4"/>
+            <rect x="14" y="30" width="6" height="6" rx="1" fill="#385566"/>
+          </svg>
+          <div style="color:var(--muted);font-size:.95rem;margin-top:6px">Placa-mãe</div>
+        </div>
+
+        <!-- Fonte de energia (SVG simplificado) -->
+        <div class="centered" style="max-width:120px">
+          <svg width="92" height="92" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="16" width="44" height="32" rx="4" fill="#1b2430"/>
+            <rect x="14" y="20" width="36" height="24" rx="2" fill="#26313b"/>
+            <rect x="20" y="26" width="8" height="12" rx="2" fill="#00bcd4"/>
+            <rect x="36" y="26" width="8" height="12" rx="2" fill="#385566"/>
+          </svg>
+          <div style="color:var(--muted);font-size:.95rem;margin-top:6px">Fonte</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:18px;"><button onclick="showSlide(4)">Começar</button></div>
+    </section>
+
+    <!-- SLIDE 4 - Cenário com 3 portas e setas -->
+    <section id="slide4" class="slide" aria-hidden="true">
+      <h1>Laboratório</h1>
+      <p class="lead">Escolha uma direção para explorar!</p>
+
+      <div class="doors" role="group" aria-label="Portas">
+        <div class="door" title="Porta esquerda"><svg width="72" height="72" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#0f1724"/><rect x="26" y="28" width="8" height="8" rx="2" fill="#00bcd4"/></svg></div>
+        <div class="door" title="Porta central"><svg width="72" height="72" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#0f1724"/><rect x="26" y="28" width="8" height="8" rx="2" fill="#00bcd4"/></svg></div>
+        <div class="door" title="Porta direita"><svg width="72" height="72" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#0f1724"/><rect x="26" y="28" width="8" height="8" rx="2" fill="#00bcd4"/></svg></div>
+      </div>
+
+      <div class="arrows" role="group" aria-label="Setas de navegação">
+        <button class="arrow-btn" title="Ir para a esquerda (slide 5)" onclick="showSlide(5)"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="#00bcd4" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+        <button class="arrow-btn" title="Ir para cima (slide 6)" onclick="showSlide(6)"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="#00bcd4" d="M7.41 15.41L8.83 17l6-6-6-6L7.41 7.41 12.17 12z"/></svg></button>
+        <button class="arrow-btn" title="Ir para a direita (slide 7)" onclick="showSlide(7)"><svg width="56" height="56" viewBox="0 0 24 24" style="transform:rotate(0deg)"><path fill="#00bcd4" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
+      </div>
+
+      <div class="row"><button class="ghost" onclick="showSlide(1)">Voltar ao início</button></div>
+    </section>
+
+    <!-- SLIDE 5 - Sala com placa-mãe + mouse -->
+    <section id="slide5" class="slide" aria-hidden="true">
+      <h1>Laboratório - Sala 1</h1>
+      <p class="lead">Colete a peça que falta!</p>
+
+      <div class="img-pair">
+        <div class="centered">
+          <!-- personagem mini -->
+          <svg width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#00bcd4"/><rect x="12" y="32" width="40" height="22" rx="6" fill="#16323f"/></svg>
+          <div style="color:var(--muted);font-size:.95rem">Personagem</div>
+        </div>
+
+        <div class="centered">
+          <!-- placa-mãe -->
+          <svg width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="3" fill="#16323f"/><rect x="14" y="18" width="12" height="8" rx="1" fill="#00bcd4"/><rect x="30" y="18" width="18" height="6" rx="1" fill="#00bcd4"/><circle cx="44" cy="38" r="3" fill="#00bcd4"/></svg>
+          <div style="margin-top:8px"><button onclick="collectItem('placa')">Coletar</button></div>
+        </div>
+
+        <div class="centered">
+          <!-- mouse -->
+          <svg width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="14" width="24" height="36" rx="12" fill="#26313b"/><rect x="30" y="18" width="4" height="10" rx="2" fill="#00bcd4"/></svg>
+          <div style="margin-top:8px"><button onclick="collectItem('mouse')">Coletar</button></div>
+        </div>
+      </div>
+
+      <div class="row"><button class="ghost" onclick="showSlide(4)">Continuar</button></div>
+    </section>
+
+    <!-- SLIDE 6 - Sala vazia -->
+    <section id="slide6" class="slide" aria-hidden="true">
+      <h1>Sala vazia</h1>
+      <p class="lead">Nada por aqui… volte!</p>
+      <div class="row"><button onclick="showSlide(4)">Voltar</button></div>
+    </section>
+
+    <!-- SLIDE 7 - Corredor (três portas / setas) -->
+    <section id="slide7" class="slide" aria-hidden="true">
+      <h1>Corredor</h1>
+      <p class="lead">Você está no corredor. Para onde ir?</p>
+
+      <div class="doors" role="group">
+        <div class="door"><svg width="72" height="72" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#0f1724"/><rect x="26" y="28" width="8" height="8" rx="2" fill="#00bcd4"/></svg></div>
+        <div class="door"><svg width="72" height="72" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#0f1724"/><rect x="26" y="28" width="8" height="8" rx="2" fill="#00bcd4"/></svg></div>
+        <div class="door"><svg width="72" height="72" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#0f1724"/><rect x="26" y="28" width="8" height="8" rx="2" fill="#00bcd4"/></svg></div>
+      </div>
+
+      <div class="arrows">
+        <button class="arrow-btn" title="Ir à esquerda (slide 9)" onclick="showSlide(9)"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="#00bcd4" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+        <button class="arrow-btn" title="Voltar ao laboratório (slide 4)" onclick="showSlide(4)"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="#00bcd4" d="M7.41 15.41L8.83 17l6-6-6-6L7.41 7.41 12.17 12z"/></svg></button>
+        <button class="arrow-btn" title="Ir à direita (slide 10)" onclick="showSlide(10)"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="#00bcd4" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
+      </div>
+
+      <div class="row"><button class="ghost" onclick="showSlide(4)">Continuar</button></div>
+    </section>
+
+    <!-- SLIDE 8 - Inventário (placa-mãe só) -->
+    <section id="slide8" class="slide" aria-hidden="true">
+      <h1>Inventário</h1>
+      <p class="lead">Itens coletados</p>
+
+      <div class="inventory" id="inv8">
+        <div class="slot empty" id="s8-1"></div>
+        <div class="slot empty" id="s8-2"></div>
+        <div class="slot empty" id="s8-3"></div>
+        <div class="slot empty" id="s8-4"></div>
+      </div>
+
+      <div class="row"><button onclick="showSlide(4)">Continuar</button></div>
+    </section>
+
+    <!-- SLIDE 9 - Sala com HD -->
+    <section id="slide9" class="slide" aria-hidden="true">
+      <h1>Sala — HD</h1>
+      <p class="lead">Achei o HD! Vamos coletar!</p>
+
+      <div class="img-pair">
+        <div class="centered">
+          <svg width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="4" fill="#1b2430"/><rect x="12" y="18" width="40" height="28" rx="3" fill="#26313b"/><circle cx="22" cy="32" r="4" fill="#00bcd4"/><rect x="30" y="28" width="18" height="8" rx="2" fill="#385566"/></svg>
+          <div style="margin-top:8px"><button onclick="collectItem('hd')">Coletar</button></div>
+        </div>
+      </div>
+
+      <div class="row"><button class="ghost" onclick="showSlide(7)">Continuar</button></div>
+    </section>
+
+    <!-- SLIDE 10 - Sala com Fonte -->
+    <section id="slide10" class="slide" aria-hidden="true">
+      <h1>Sala — Fonte de Energia</h1>
+      <p class="lead">Encontrei a fonte de energia! É a última peça!</p>
+
+      <div class="img-pair">
+        <div class="centered">
+          <svg width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="44" height="32" rx="4" fill="#1b2430"/><rect x="14" y="20" width="36" height="24" rx="2" fill="#26313b"/><rect x="20" y="26" width="8" height="12" rx="2" fill="#00bcd4"/><rect x="36" y="26" width="8" height="12" rx="2" fill="#385566"/></svg>
+          <div style="margin-top:8px"><button onclick="collectItem('fonte')">Coletar</button></div>
+        </div>
+      </div>
+
+      <div class="row"><button class="ghost" onclick="showSlide(13)">Continuar</button></div>
+    </section>
+
+    <!-- SLIDE 11 - Inventário (placa + hd) -->
+    <section id="slide11" class="slide" aria-hidden="true">
+      <h1>Inventário</h1>
+      <p class="lead">Itens coletados</p>
+
+      <div class="inventory" id="inv11">
+        <div class="slot empty" id="s11-1"></div>
+        <div class="slot empty" id="s11-2"></div>
+        <div class="slot empty" id="s11-3"></div>
+        <div class="slot empty" id="s11-4"></div>
+      </div>
+
+      <div class="row"><button onclick="showSlide(7)">Continuar</button></div>
+    </section>
+
+    <!-- SLIDE 12 - Inventário Completo -->
+    <section id="slide12" class="slide" aria-hidden="true">
+      <h1>Inventário completo!</h1>
+      <p class="lead">Todas as peças foram coletadas.</p>
+
+      <div class="inventory" id="inv12">
+        <div class="slot empty" id="s12-1"></div>
+        <div class="slot empty" id="s12-2"></div>
+        <div class="slot empty" id="s12-3"></div>
+        <div class="slot empty" id="s12-4"></div>
+      </div>
+
+      <div class="row"><button onclick="showSlide(13)">Continuar</button></div>
+    </section>
+
+    <!-- SLIDE 13 - Final / Parabéns -->
+    <section id="slide13" class="slide" aria-hidden="true">
+      <h1>Parabéns!</h1>
+      <p class="lead">Você coletou todas as peças do computador.</p>
+
+      <div class="img-pair">
+        <!-- placa -->
+        <svg class="icon" width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="3" fill="#16323f"/><rect x="14" y="18" width="12" height="8" rx="1" fill="#00bcd4"/></svg>
+        <!-- hd -->
+        <svg class="icon" width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="4" fill="#1b2430"/><circle cx="22" cy="32" r="4" fill="#00bcd4"/></svg>
+        <!-- fonte -->
+        <svg class="icon" width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="44" height="32" rx="4" fill="#1b2430"/><rect x="20" y="26" width="8" height="12" rx="2" fill="#00bcd4"/></svg>
+      </div>
+
+      <div class="row"><button onclick="finalizar()">Finalizar</button></div>
+    </section>
+
+    <!-- SLIDE 14 - Escolha errada -->
+    <section id="slide14" class="slide" aria-hidden="true">
+      <h1>Ops...</h1>
+      <p class="lead">Essa não é a peça que falta. Sinto muito!</p>
+      <div class="row"><button onclick="showSlide(5)">Voltar</button></div>
+    </section>
+
+  </div>
+</body>
+</html>
